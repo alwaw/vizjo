@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /vizjo/_szablony/
+Disallow: /_szablony/
+Allow: /
+
+Sitemap: https://TWOJ-LOGIN.github.io/vizjo/sitemap.xml

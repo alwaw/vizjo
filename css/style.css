@@ -266,7 +266,7 @@ tbody th{font-weight:400}tbody th a{text-decoration:none}
 /* CTA i stopka */
 .ctab{background:var(--bordo);color:var(--cream);padding:88px 0}
 .ctaw{display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:space-between}
-.ctab em{color:var(--cream);opacity:.8}
+.ctab em{color:var(--cream)}
 .ctal{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:16px}.ctal a:not(.btnw){color:var(--cream)}
 .cta-img{flex:0 1 340px;min-width:0;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
 .foot{background:var(--ink);color:var(--cream-70);font-size:15px;padding:56px 0 28px}

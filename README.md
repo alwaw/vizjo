@@ -1,4 +1,4 @@
-# vizjo: strona internetowa (wersja 3, z księgą znaku)
+# vizjo: strona internetowa (wersja 3: księga znaku i poradnik)
 
 Statyczna strona (HTML, CSS, JS) do publikacji na GitHub Pages. Nie wymaga instalacji ani budowania. Treści pochodzą z makiety Karoliny z 8.12.2026 („vizjo — co wdrażamy w makiecie”).
 
@@ -18,6 +18,8 @@ kontakt.html                dane kontaktowe i formularz (Formspree)
 projekt-ue.html             opis projektu z Funduszy Europejskich (uzupełniony)
 polityka-prywatnosci.html   projekt polityki prywatności (do weryfikacji)
 404.html                    strona błędu
+poradnik.html               lista tekstów poradnika
+poradnik/                   wpisy poradnika (na razie jeden, z przykładowym tekstem)
 _szablony/                  UKRYTE szablony, niepodlinkowane, z noindex (zob. niżej)
 css/style.css               wszystkie style + czcionki
 js/main.js                  menu mobilne
@@ -54,10 +56,19 @@ Musi być na samej górze każdej podstrony, nad treścią, widoczny bez przewij
 
 ### Księga znaku (wdrożona w wersji 3)
 
-- **Kolory:** bordo `#590016`, krem `#faf9f6` (tło), grafit `#232626` (tekst, stopka, menu mobilne). Złoto z makiety usunięte. Zmienne są w `:root` na górze `css/style.css`.
-- **Kroje:** Abril Fatface tylko w krótkich nagłówkach, hasłach i cenach (klasa `.sf`); Marcellus we wszystkich tekstach i cytatach (klasa `.qt`). Oba kroje mają jedną grubość, więc nie używamy pogrubień, a wyróżnienia robimy kolorem bordo.
-- **Logo:** pliki z księgi, w `img/`: `logo.svg` (podstawowe, nagłówek), `logo-negatyw.svg` (na grafitowym tle: menu mobilne i stopka), `logo-mono.svg` (zapas), `sygnet.svg` (samo oko; z niego jest favicon). Nie zmieniaj kolorów, proporcji ani nie dodawaj cieni. Wolne pole wokół logo zostawiamy.
-- **Logo a flaga UE:** wysokość logo jest ograniczona w CSS (`.logo img`) do wysokości flagi UE w pasku (36 px przy fladze 49 px na komputerze, 19 px przy fladze 19 px na telefonie). Pełne logo jest jednak szersze od flagi. Jeśli opiekun projektu uzna, że liczy się też szerokość, w nagłówku podmień `logo.svg` na `sygnet.svg` i dopisz obok nazwę tekstem. **Do potwierdzenia z opiekunem projektu.**
+- **Kolory:** bordo `#590016`, krem `#faf9f6` (tło), grafit `#232626` (tekst, stopka, menu mobilne). Zmienne są w `:root` na górze `css/style.css`.
+- **Kroje:** Abril Fatface tylko w krótkich nagłówkach, hasłach i cenach (klasa `.sf`); Marcellus we wszystkich tekstach i cytatach (klasa `.qt`). Oba mają jedną grubość, więc bez pogrubień; wyróżniamy kolorem bordo.
+- **Logo:** w `img/`: `logo.svg` (nagłówek), `logo-negatyw.svg` (grafitowe tło: menu mobilne, stopka), `logo-mono.svg` (zapas), `sygnet.svg` (samo oko; z niego favicon). Bez zmiany kolorów, proporcji i cieni.
+- **Logo a flaga UE:** wysokość logo jest ograniczona w CSS (`.logo img`) do wysokości flagi UE w pasku. Pełne logo jest jednak szersze od flagi. Jeśli opiekun projektu uzna, że liczy się też szerokość, w nagłówku podmień `logo.svg` na `sygnet.svg`. **Do potwierdzenia z opiekunem projektu.**
+
+### Poradnik (wdrożony w wersji 3, układ „spokojna lektura”)
+
+- Gdzie jest podlinkowany: menu (między Cennikiem a O nas), sekcja na stronie głównej po FAQ, stopka (kolumna „Informacje”), a na stronie usługi powiązanej z wpisem linijka „Z poradnika: …”.
+- `poradnik.html`: lista 5 tytułów. Gotowy wpis jest linkiem; pozostałe mają ramkę „tekst w przygotowaniu”.
+- `poradnik/dzien-zdjeciowy.html`: wpis z **przykładowym tekstem** (do podmiany na tekst Karoliny). Układ: tytuł, lead, zdjęcie, spis treści z boku, śródtytuły, ramka z listą, cytat, bordowa ramka z usługą na końcu, „Czytaj dalej”.
+- **Bez dat publikacji, bez „najnowszych”, bez zapisu na newsletter.**
+- **Nowy wpis:** skopiuj `poradnik/dzien-zdjeciowy.html` pod nową nazwą, podmień tytuł, lead, zdjęcie, spis treści i treść (każdy śródtytuł ma `id="s1"`, `s2`… do spisu treści), w ramce na końcu ustaw usługę. Potem w `poradnik.html` zamień kartę z ramką „tekst w przygotowaniu” na link i dopisz adres do `sitemap.xml`.
+- Jeśli teksty nie będą gotowe na start strony: usuń link „Poradnik” z menu (nagłówek i menu mobilne na każdej stronie), sekcję `id="poradnik"` ze strony głównej i link w stopce.
 
 ### Do zrobienia przed startem
 
@@ -86,14 +97,12 @@ Kafelek klienta publikujemy dopiero po jego **pisemnej zgodzie**.
 
 ### Ukryte podstrony (`_szablony/`)
 
-Poradnik i Portfolio na razie ukrywamy: nie ma ich w menu, stopce ani w `sitemap.xml`, mają `noindex`. Bez podstron „w budowie”.
+Portfolio na razie ukrywamy: nie ma go w menu, stopce ani w `sitemap.xml`, ma `noindex`. Bez podstron „w budowie”.
 
 - `_szablony/portfolio.html`: pełna lista realizacji (podgląd przy 6 kafelkach)
 - `_szablony/realizacja.html`: szablon podstrony realizacji (tytuł, opis, galeria)
-- `_szablony/poradnik.html`: Poradnik zamiast bloga, 5 tytułów, **bez dat** i bez licznika „najnowsze”
-- `_szablony/poradnik-wpis.html`: szablon wpisu
 
-Gdy będą treści (Poradnik: styczeń), przenieś plik do katalogu głównego (np. `poradnik.html`), popraw ścieżki `../` na właściwe, usuń `noindex`, dodaj link w menu (nagłówek i menu mobilne) i w stopce, dopisz adres do `sitemap.xml`.
+Gdy będą treści, przenieś plik do katalogu głównego (np. `portfolio.html`), popraw ścieżki `../` na właściwe, usuń `noindex`, dodaj link w menu i stopce, dopisz adres do `sitemap.xml`.
 
 ### Ceny i zasady (wpisane)
 
